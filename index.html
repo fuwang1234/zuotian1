@@ -1,0 +1,668 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>董家乐 - 个人主页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        neutral: '#F5F7FA',
+                        dark: '#1D2129',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+            }
+            .timeline-dot::before {
+                content: '';
+                position: absolute;
+                left: -11px;
+                top: 5px;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background-color: #165DFF;
+                border: 3px solid white;
+            }
+            .modal-backdrop {
+                backdrop-filter: blur(4px);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-dark">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-primary font-bold text-xl">董家乐</a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-600 hover:text-primary transition-colors">关于我</a>
+                <a href="#skills" class="text-gray-600 hover:text-primary transition-colors">专业技能</a>
+                <a href="#education" class="text-gray-600 hover:text-primary transition-colors">教育背景</a>
+                <a href="#portfolio" class="text-gray-600 hover:text-primary transition-colors">作品集</a>
+                <a href="#contact" class="text-gray-600 hover:text-primary transition-colors">联系方式</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-gray-600 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#about" class="text-gray-600 hover:text-primary py-2 transition-colors">关于我</a>
+                <a href="#skills" class="text-gray-600 hover:text-primary py-2 transition-colors">专业技能</a>
+                <a href="#education" class="text-gray-600 hover:text-primary py-2 transition-colors">教育背景</a>
+                <a href="#portfolio" class="text-gray-600 hover:text-primary py-2 transition-colors">作品集</a>
+                <a href="#contact" class="text-gray-600 hover:text-primary py-2 transition-colors">联系方式</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 头部横幅 -->
+    <header class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-primary/5 to-secondary/5">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-dark leading-tight mb-4">
+                    董家乐
+                </h1>
+                <p class="text-[clamp(1.2rem,3vw,1.5rem)] text-gray-600 mb-6">
+                    石家庄铁道大学 · 建筑学 · 大四在校生
+                </p>
+                <p class="text-gray-700 text-lg mb-8 max-w-lg">
+                    专注于建筑设计与空间规划，热爱探索建筑与人文、环境的关系，追求功能性与美学的平衡。目前正积极寻求建筑设计相关实习及工作机会。
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#portfolio" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-lg transition-all shadow-lg hover:shadow-xl">
+                        查看我的作品 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#contact" class="inline-block bg-white border border-primary text-primary hover:bg-primary/5 font-medium py-3 px-6 rounded-lg transition-all shadow-md hover:shadow-lg">
+                        联系我 <i class="fa fa-envelope ml-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white shadow-xl">
+                        <img src="images/profile.jpg" alt="董家乐的个人照片" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-3 -right-3 bg-primary text-white p-3 rounded-lg shadow-lg">
+                        <i class="fa fa-graduation-cap mr-2"></i> 大四在校生
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-16">
+        <!-- 关于我 -->
+        <section id="about" class="mb-24">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">关于我</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 max-w-4xl mx-auto">
+                <p class="text-gray-700 text-lg mb-6 leading-relaxed">我是董家乐，石家庄铁道大学建筑学专业大四在校生，预计2027年6月毕业。对建筑设计抱有浓厚的热情，尤其关注可持续建筑和人文关怀在设计中的体现。</p>
+                <p class="text-gray-700 text-lg mb-6 leading-relaxed">在校期间，我参与了多个实际项目的设计工作，包括社区中心改造、乡村民宿设计等，积累了宝贵的实践经验。我注重理论与实践相结合，善于将创新理念转化为可行的设计方案。</p>
+                <p class="text-gray-700 text-lg leading-relaxed">作为即将毕业的学生，我正在积极寻找建筑设计相关的实习和工作机会，希望能将所学知识应用到实际工作中，同时在实践中不断提升自己的专业能力。</p>
+                
+                <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="text-center p-4 bg-neutral rounded-lg">
+                        <div class="bg-primary text-white text-3xl mb-2 p-2 rounded-full inline-block"><i class="fa fa-pencil"></i></div>
+                        <h3 class="font-semibold mb-1">设计能力</h3>
+                        <p class="text-gray-600 text-sm">专业设计思维</p>
+                    </div>
+                    <div class="text-center p-4 bg-neutral rounded-lg">
+                        <div class="bg-primary text-white text-3xl mb-2 p-2 rounded-full inline-block"><i class="fa fa-users"></i></div>
+                        <h3 class="font-semibold mb-1">团队协作</h3>
+                        <p class="text-gray-600 text-sm">高效团队合作</p>
+                    </div>
+                    <div class="text-center p-4 bg-neutral rounded-lg">
+                        <div class="bg-primary text-white text-3xl mb-2 p-2 rounded-full inline-block"><i class="fa fa-lightbulb-o"></i></div>
+                        <h3 class="font-semibold mb-1">创新思维</h3>
+                        <p class="text-gray-600 text-sm">独特设计理念</p>
+                    </div>
+                    <div class="text-center p-4 bg-neutral rounded-lg">
+                        <div class="bg-primary text-white text-3xl mb-2 p-2 rounded-full inline-block"><i class="fa fa-clock-o"></i></div>
+                        <h3 class="font-semibold mb-1">时间管理</h3>
+                        <p class="text-gray-600 text-sm">高效项目执行</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 专业技能 -->
+        <section id="skills" class="mb-24">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">专业技能</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                    掌握建筑设计相关的专业软件和技能，能够独立完成从概念设计到施工图的全流程工作
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 软件技能 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i class="fa fa-desktop text-primary mr-3"></i> 设计软件
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">AutoCAD</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">SketchUp</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Revit</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">V-Ray</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Photoshop</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 专业能力 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i class="fa fa-cogs text-primary mr-3"></i> 专业能力
+                    </h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-neutral rounded-lg p-5 card-hover">
+                            <div class="bg-primary text-white text-2xl mb-3 p-2 rounded-full inline-block"><i class="fa fa-pencil-square-o"></i></div>
+                            <h4 class="font-semibold mb-2">方案设计</h4>
+                            <p class="text-gray-600 text-sm">建筑方案构思与设计表达</p>
+                        </div>
+                        
+                        <div class="bg-neutral rounded-lg p-5 card-hover">
+                            <div class="bg-primary text-white text-2xl mb-3 p-2 rounded-full inline-block"><i class="fa fa-building"></i></div>
+                            <h4 class="font-semibold mb-2">建筑制图</h4>
+                            <p class="text-gray-600 text-sm">施工图纸绘制与规范应用</p>
+                        </div>
+                        
+                        <div class="bg-neutral rounded-lg p-5 card-hover">
+                            <div class="bg-primary text-white text-2xl mb-3 p-2 rounded-full inline-block"><i class="fa fa-area-chart"></i></div>
+                            <h4 class="font-semibold mb-2">场地规划</h4>
+                            <p class="text-gray-600 text-sm">场地分析与总图设计</p>
+                        </div>
+                        
+                        <div class="bg-neutral rounded-lg p-5 card-hover">
+                            <div class="bg-primary text-white text-2xl mb-3 p-2 rounded-full inline-block"><i class="fa fa-leaf"></i></div>
+                            <h4 class="font-semibold mb-2">可持续设计</h4>
+                            <p class="text-gray-600 text-sm">绿色建筑与节能设计</p>
+                        </div>
+                        
+                        <div class="bg-neutral rounded-lg p-5 card-hover">
+                            <div class="bg-primary text-white text-2xl mb-3 p-2 rounded-full inline-block"><i class="fa fa-paint-brush"></i></div>
+                            <h4 class="font-semibold mb-2">室内设计</h4>
+                            <p class="text-gray-600 text-sm">空间布局与室内设计</p>
+                        </div>
+                        
+                        <div class="bg-neutral rounded-lg p-5 card-hover">
+                            <div class="bg-primary text-white text-2xl mb-3 p-2 rounded-full inline-block"><i class="fa fa-file-text-o"></i></div>
+                            <h4 class="font-semibold mb-2">设计说明</h4>
+                            <p class="text-gray-600 text-sm">设计理念与文本撰写</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 教育背景 -->
+        <section id="education" class="mb-24">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">教育背景</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                    系统的建筑专业学习经历，为我的设计理念和专业技能奠定了坚实基础
+                </p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="relative">
+                    <!-- 时间线 -->
+                    <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-gray-200 transform md:translate-x-px"></div>
+                    
+                    <!-- 大学教育 -->
+                    <div class="relative pl-8 md:pl-0 mb-12 md:flex">
+                        <div class="md:w-1/2 md:pr-8 md:text-right mb-6 md:mb-0 timeline-dot">
+                            <h3 class="text-xl font-bold text-primary">石家庄铁道大学</h3>
+                            <p class="text-gray-600">建筑学 | 本科（在读）</p>
+                            <p class="text-gray-500 mt-1">2022年9月 - 2027年6月（预计毕业）</p>
+                        </div>
+                        <div class="md:w-1/2 md:pl-8">
+                            <div class="bg-white p-6 rounded-xl shadow-md">
+                                <p class="text-gray-700 mb-4">主修课程：建筑设计原理、建筑史、建筑结构、建筑材料、城市规划原理、景观设计、室内设计等。</p>
+                                <p class="text-gray-700">实践经历：参与校园图书馆改造设计项目、乡村振兴民宿设计项目。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 高中教育 -->
+                    <div class="relative pl-8 md:pl-0 md:flex">
+                        <div class="md:w-1/2 md:pr-8 md:text-right order-2 md:order-1 timeline-dot">
+                            <div class="bg-white p-6 rounded-xl shadow-md">
+                                <p class="text-gray-700 mt-2">担任班级学习委员，组织多次学习交流活动，获得"优秀学生干部"称号。</p>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-8 order-1 md:order-2 mb-6 md:mb-0">
+                            <h3 class="text-xl font-bold text-primary">河北省藁城区第一中学</h3>
+                            <p class="text-gray-600">高中 | 历史组合</p>
+                            <p class="text-gray-500 mt-1">2019年9月 - 2022年6月</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 设计作品集 -->
+        <section id="portfolio" class="mb-24">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">设计作品集</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">精选的设计作品，展示我的设计理念和专业能力</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 作品1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover group">
+                    <div class="relative overflow-hidden cursor-zoom-in">
+                        <img src="images/museum.jpg" alt="校史博物馆设计" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" onclick="openImageModal(this.src, this.alt)">
+                        <div class="absolute top-4 right-4 bg-primary text-white text-sm font-medium px-3 py-1 rounded-full">
+                            课程设计
+                        </div>
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fa fa-search-plus text-white text-4xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">校史博物馆设计</h3>
+                        <p class="text-gray-600 mb-4">为石家庄铁道大学设计的校史博物馆，融合历史与现代技术</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">文化建筑</span>
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">展示空间</span>
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">2024</span>
+                        </div>
+                        <a href="#" class="text-primary font-medium hover:text-primary/80 transition-colors inline-flex items-center">
+                            查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 作品2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover group">
+                    <div class="relative overflow-hidden cursor-zoom-in">
+                        <img src="images/activity-center.jpg" alt="大学生活动中心设计" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" onclick="openImageModal(this.src, this.alt)">
+                        <div class="absolute top-4 right-4 bg-primary text-white text-sm font-medium px-3 py-1 rounded-full">课程设计</div>
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fa fa-search-plus text-white text-4xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">大学生活动中心设计</h3>
+                        <p class="text-gray-600 mb-4">多功能学生空间设计</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">教育建筑</span>
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">多功能空间</span>
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">2024</span>
+                        </div>
+                        <a href="#" class="text-primary font-medium hover:text-primary/80 transition-colors inline-flex items-center">
+                            查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 作品3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover group">
+                    <div class="relative overflow-hidden cursor-zoom-in">
+                        <img src="images/kindergarten.jpg" alt="幼儿园设计" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" onclick="openImageModal(this.src, this.alt)">
+                        <div class="absolute top-4 right-4 bg-primary text-white text-sm font-medium px-3 py-1 rounded-full">课程设计</div>
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fa fa-search-plus text-white text-4xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">幼儿园设计</h3>
+                        <p class="text-gray-600 mb-4">儿童友好型设计</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">教育建筑</span>
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">儿童空间</span>
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">2023</span>
+                        </div>
+                        <a href="#" class="text-primary font-medium hover:text-primary/80 transition-colors inline-flex items-center">
+                            查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 作品4 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover group">
+                    <div class="relative overflow-hidden cursor-zoom-in">
+                        <img src="images/tourist-center.jpg" alt="游客服务中心" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" onclick="openImageModal(this.src, this.alt)">
+                        <div class="absolute top-4 right-4 bg-primary text-white text-sm font-medium px-3 py-1 rounded-full">
+                            课程设计
+                        </div>
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fa fa-search-plus text-white text-4xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">游客服务中心</h3>
+                        <p class="text-gray-600 mb-4">结合当地文化的景区服务设施</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">公共建筑</span>
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">绿色发展</span>
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">2023</span>
+                        </div>
+                        <a href="#" class="text-primary font-medium hover:text-primary/80 transition-colors inline-flex items-center">
+                            查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 作品5 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover group">
+                    <div class="relative overflow-hidden cursor-zoom-in">
+                        <img src="images/urban-color.jpg" alt="城市色彩规划" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" onclick="openImageModal(this.src, this.alt)">
+                        <div class="absolute top-4 right-4 bg-primary text-white text-sm font-medium px-3 py-1 rounded-full">
+                            课程设计
+                        </div>
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fa fa-search-plus text-white text-4xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">城市色彩规划</h3>
+                        <p class="text-gray-600 mb-4">对城市色彩的改造和重塑</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">色彩设计</span>
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">城市立面</span>
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">2022</span>
+                        </div>
+                        <a href="#" class="text-primary font-medium hover:text-primary/80 transition-colors inline-flex items-center">
+                            查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 作品6 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover group">
+                    <div class="relative overflow-hidden cursor-zoom-in">
+                        <img src="images/renovation.jpg" alt="高校新型建筑中心设计" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" onclick="openImageModal(this.src, this.alt)">
+                        <div class="absolute top-4 right-4 bg-primary text-white text-sm font-medium px-3 py-1 rounded-full">旧建筑改造</div>
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fa fa-search-plus text-white text-4xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">高校新型建筑中心设计</h3>
+                        <p class="text-gray-600 mb-4">既有建筑更新改造</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">改造建筑</span>
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">场所精神</span>
+                            <span class="bg-neutral text-gray-600 text-xs px-3 py-1 rounded-full">2025</span>
+                        </div>
+                        <a href="#" class="text-primary font-medium hover:text-primary/80 transition-colors inline-flex items-center">
+                            查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white font-medium py-3 px-8 rounded-lg transition-all">
+                    查看更多作品 <i class="fa fa-th-large ml-2"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section id="contact" class="mb-16">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">联系方式</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                    作为大四在校生，我正在积极寻找实习和工作机会，欢迎通过以下方式与我联系
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-2 bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-xl font-bold mb-6">联系信息</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white p-3 rounded-lg mr-4">
+                                <i class="fa fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">邮箱</h4>
+                                <p class="text-gray-600">3400510164@qq.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white p-3 rounded-lg mr-4">
+                                <i class="fa fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">电话</h4>
+                                <p class="text-gray-600">15833971017</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white p-3 rounded-lg mr-4">
+                                <i class="fa fa-map-marker text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">地址</h4>
+                                <p class="text-gray-600">河北省石家庄市长安区北二环东路17号</p>
+                                <p class="text-gray-600">石家庄铁道大学 建筑与艺术学院</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white p-3 rounded-lg mr-4">
+                                <i class="fa fa-calendar text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">毕业时间</h4>
+                                <p class="text-gray-600">2027年6月（预计）</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-3 bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-xl font-bold mb-6">发送消息</h3>
+                    
+                    <form>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="您的姓名">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">邮箱</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="您的邮箱">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="subject" class="block text-gray-700 font-medium mb-2">主题</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="消息主题">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">消息内容</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors resize-none" placeholder="请输入您的消息内容..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-lg transition-all shadow-lg hover:shadow-xl">
+                            发送消息 <i class="fa fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 图片查看模态框 -->
+    <div id="imageModal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black/80 modal-backdrop" onclick="closeImageModal()"></div>
+        <div class="relative z-10 max-w-4xl w-full mx-4">
+            <button onclick="closeImageModal()" class="absolute -top-12 right-0 text-white text-3xl hover:text-gray-300 transition-colors">
+                <i class="fa fa-times"></i>
+            </button>
+            <div class="bg-white p-2 rounded-lg shadow-2xl">
+                <h3 id="modalImageTitle" class="text-center text-xl font-semibold mb-2 text-gray-800"></h3>
+                <img id="modalImage" src="" alt="" class="w-full h-auto rounded">
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="mb-4">董家乐 | 石家庄铁道大学建筑学大四在校生</p>
+                <p class="text-gray-400 text-sm">© 2025 个人作品集网站 | 联系方式: 3400510164@qq.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-3', 'shadow-sm');
+            } else {
+                navbar.classList.add('py-3', 'shadow-sm');
+                navbar.classList.remove('py-2', 'shadow');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // 关闭移动菜单（如果打开）
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                    
+                    // 滚动到目标位置
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 图片查看模态框功能
+        function openImageModal(imageSrc, imageAlt) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalImageTitle');
+            
+            modalImage.src = imageSrc;
+            modalTitle.textContent = imageAlt;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // 防止背景滚动
+        }
+        
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = ''; // 恢复背景滚动
+        }
+        
+        // 点击ESC键关闭模态框
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeImageModal();
+            }
+        });
+    </script>
+
+
+    </body></html>

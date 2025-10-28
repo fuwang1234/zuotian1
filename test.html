@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片路径测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-container {
+            margin-bottom: 30px;
+        }
+        .test-container h2 {
+            color: #333;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+        .image-container {
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #eee;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <h1>图片路径测试</h1>
+    <p>此页面用于测试所有图片的相对路径是否正确配置。</p>
+    
+    <div class="test-container">
+        <h2>个人照片</h2>
+        <div class="image-container">
+            <img src="images/profile.jpg" alt="董家乐的个人照片" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+            <p>路径: images/profile.jpg</p>
+            <div class="status" id="status-profile"></div>
+        </div>
+    </div>
+    
+    <div class="test-container">
+        <h2>校史博物馆设计</h2>
+        <div class="image-container">
+            <img src="images/museum.jpg" alt="校史博物馆设计" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+            <p>路径: images/museum.jpg</p>
+            <div class="status" id="status-museum"></div>
+        </div>
+    </div>
+    
+    <div class="test-container">
+        <h2>大学生活动中心设计</h2>
+        <div class="image-container">
+            <img src="images/activity-center.jpg" alt="大学生活动中心设计" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+            <p>路径: images/activity-center.jpg</p>
+            <div class="status" id="status-activity"></div>
+        </div>
+    </div>
+    
+    <div class="test-container">
+        <h2>幼儿园设计</h2>
+        <div class="image-container">
+            <img src="images/kindergarten.jpg" alt="幼儿园设计" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+            <p>路径: images/kindergarten.jpg</p>
+            <div class="status" id="status-kindergarten"></div>
+        </div>
+    </div>
+    
+    <div class="test-container">
+        <h2>游客服务中心</h2>
+        <div class="image-container">
+            <img src="images/tourist-center.jpg" alt="游客服务中心" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+            <p>路径: images/tourist-center.jpg</p>
+            <div class="status" id="status-tourist"></div>
+        </div>
+    </div>
+    
+    <div class="test-container">
+        <h2>城市色彩规划</h2>
+        <div class="image-container">
+            <img src="images/urban-color.jpg" alt="城市色彩规划" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+            <p>路径: images/urban-color.jpg</p>
+            <div class="status" id="status-urban"></div>
+        </div>
+    </div>
+    
+    <div class="test-container">
+        <h2>高校新型建筑中心设计</h2>
+        <div class="image-container">
+            <img src="images/renovation.jpg" alt="高校新型建筑中心设计" onload="showStatus(this, 'success')" onerror="showStatus(this, 'error')">
+            <p>路径: images/renovation.jpg</p>
+            <div class="status" id="status-renovation"></div>
+        </div>
+    </div>
+    
+    <script>
+        function showStatus(img, status) {
+            const id = 'status-' + img.alt.split(' ')[0].toLowerCase();
+            const statusElement = document.getElementById(id);
+            
+            if (status === 'success') {
+                statusElement.textContent = '✓ 图片加载成功';
+                statusElement.className = 'status success';
+            } else {
+                statusElement.textContent = '✗ 图片加载失败，请检查文件路径和文件名是否正确';
+                statusElement.className = 'status error';
+            }
+        }
+    </script>
+</body>
+</html>
